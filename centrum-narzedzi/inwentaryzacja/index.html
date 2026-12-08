@@ -11,7 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-customfonts/1.0.4/Roboto-Regular-normal.js"></script>
+    <script src="fonts/liberation-sans-subset.js"></script>
 
 </head>
 
@@ -65,7 +65,7 @@
                             <th>Model</th>
                             <th>Stan z pliku</th>
                             <th style="text-align: center;">Zeskanowano</th>
-                            <th>Roznica</th>
+                            <th>Różnica</th>
                         </tr>
                     </thead>
                     <tbody id="results-table-body"></tbody>
@@ -237,7 +237,7 @@
                 const excelItem = excelData.find(item => item.model === model) || { stan: 0 };
                 const scannedCount = scannedData[model] || 0;
                 const difference = scannedCount - excelItem.stan;
-                dataToExport.push({'Model': model, 'Stan z pliku': excelItem.stan, 'Zeskanowano': scannedCount, 'Roznica': difference > 0 ? `+${difference}` : difference});
+                dataToExport.push({'Model': model, 'Stan z pliku': excelItem.stan, 'Zeskanowano': scannedCount, 'Różnica': difference > 0 ? `+${difference}` : difference});
             });
             if(dataToExport.length === 0) { alert("Brak danych do wygenerowania raportu."); return; }
             const worksheet = XLSX.utils.json_to_sheet(dataToExport);
@@ -299,7 +299,12 @@ function generatePDF(sig1Data, sig2Data) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
 
-    doc.setFont('helvetica', 'normal');
+    // Wbudowany font z polskimi znakami (standardowe fonty PDF ich nie mają).
+    doc.addFileToVFS('LiberationSans-Regular.ttf', window.PDF_FONTS.normal);
+    doc.addFont('LiberationSans-Regular.ttf', 'LiberationSans', 'normal');
+    doc.addFileToVFS('LiberationSans-Bold.ttf', window.PDF_FONTS.bold);
+    doc.addFont('LiberationSans-Bold.ttf', 'LiberationSans', 'bold');
+    doc.setFont('LiberationSans', 'normal');
 
     const today = new Date();
     const dateString = `${today.getFullYear()}-${(today.getMonth() + 1).toString().padStart(2, '0')}-${today.getDate().toString().padStart(2, '0')}`;
@@ -309,9 +314,9 @@ function generatePDF(sig1Data, sig2Data) {
     doc.text("Raport z Inwentaryzacji", 14, 22);
     doc.setFontSize(10);
     doc.setTextColor(100);
-    doc.text(`Data: ${today.toLocaleString('pl-PL').replace(/[\u0100-\u017F]/g, '')}`, 14, 28);
+    doc.text(`Data: ${today.toLocaleString('pl-PL')}`, 14, 28);
 
-    const head = [['Model', 'Stan', 'Skan', 'Roznica']];
+    const head = [['Model', 'Stan', 'Skan', 'Różnica']];
     
     const allModels = new Set([...excelData.map(item => item.model), ...Object.keys(scannedData)]);
     const dataToRender = [];
@@ -356,6 +361,7 @@ function generatePDF(sig1Data, sig2Data) {
             margin: { left: 10 + (index * (tableWidth + spacing)) },
             tableWidth: tableWidth,
             styles: {
+                font: 'LiberationSans',
                 fontSize: 7, 
                 cellPadding: 1
             },
@@ -366,9 +372,9 @@ function generatePDF(sig1Data, sig2Data) {
             },
             columnStyles: {
                 0: { cellWidth: 'auto' }, 
-                1: { cellWidth: 8, halign: 'center' },
-                2: { cellWidth: 8, halign: 'center' },
-                3: { cellWidth: 8, halign: 'center' }
+                1: { cellWidth: 9, halign: 'center' },
+                2: { cellWidth: 9, halign: 'center' },
+                3: { cellWidth: 12, halign: 'center' }
             }
         });
 
@@ -383,7 +389,7 @@ function generatePDF(sig1Data, sig2Data) {
 
     doc.setFontSize(9);
     doc.setTextColor(0);
-    doc.text(`Lacznie w pliku: ${totalFromFile} | Zeskanowano: ${totalScanned} | Roznica: ${totalDiff > 0 ? '+' : ''}${totalDiff}`, 14, maxFinalY + 10);
+    doc.text(`Łącznie w pliku: ${totalFromFile} | Zeskanowano: ${totalScanned} | Różnica: ${totalDiff > 0 ? '+' : ''}${totalDiff}`, 14, maxFinalY + 10);
 
     let finalY = maxFinalY + 20;
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -393,11 +399,11 @@ function generatePDF(sig1Data, sig2Data) {
     }
 
     doc.setFontSize(10);
-    doc.text("Sporzadzil:", 14, finalY);
+    doc.text("Sporządził:", 14, finalY);
     if (sig1Data) doc.addImage(sig1Data, 'PNG', 14, finalY + 2, 50, 20);
     doc.text("........................................", 14, finalY + 25);
 
-    doc.text("Odebral:", 110, finalY);
+    doc.text("Odebrał:", 110, finalY);
     if (sig2Data) doc.addImage(sig2Data, 'PNG', 110, finalY + 2, 50, 20);
     doc.text("........................................", 110, finalY + 25);
 
