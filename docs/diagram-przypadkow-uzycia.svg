@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1100" viewBox="0 0 1300 1100" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto"><path d="M1 1 L13 7 L1 13" fill="none" stroke="#333" stroke-width="2"/></marker></defs>
+<rect width="1300" height="1100" fill="#ffffff"/>
+<text x="16" y="38" font-size="25" font-weight="bold" fill="#111">Arkadiusz Deutsch</text>
+<rect x="205" y="70" width="890" height="965" rx="6" fill="#FAFCFF" stroke="#1F4E79" stroke-width="3"/>
+<text x="650" y="112" font-size="30" font-weight="bold" fill="#1F4E79" text-anchor="middle">Centrum Narzędzi</text>
+<g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="95" cy="282" r="14" fill="#fff"/>
+<line x1="95" y1="296" x2="95" y2="336"/>
+<line x1="71" y1="308" x2="119" y2="308"/>
+<line x1="95" y1="336" x2="77" y2="368"/>
+<line x1="95" y1="336" x2="113" y2="368"/>
+</g>
+<text x="95" y="398" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Operator panelu</text>
+<text x="95" y="423" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">inwentaryzacji</text>
+<g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="95" cy="602" r="14" fill="#fff"/>
+<line x1="95" y1="616" x2="95" y2="656"/>
+<line x1="71" y1="628" x2="119" y2="628"/>
+<line x1="95" y1="656" x2="77" y2="688"/>
+<line x1="95" y1="656" x2="113" y2="688"/>
+</g>
+<text x="95" y="718" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Osoby</text>
+<text x="95" y="743" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">podpisujące</text>
+<text x="95" y="768" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">(pracownik i</text>
+<text x="95" y="793" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">weryfikator)</text>
+<g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="95" cy="902" r="14" fill="#fff"/>
+<line x1="95" y1="916" x2="95" y2="956"/>
+<line x1="71" y1="928" x2="119" y2="928"/>
+<line x1="95" y1="956" x2="77" y2="988"/>
+<line x1="95" y1="956" x2="113" y2="988"/>
+</g>
+<text x="95" y="1018" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Pracownik</text>
+<text x="95" y="1043" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">skanujący</text>
+<g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="1200" cy="252" r="14" fill="#fff"/>
+<line x1="1200" y1="266" x2="1200" y2="306"/>
+<line x1="1176" y1="278" x2="1224" y2="278"/>
+<line x1="1200" y1="306" x2="1182" y2="338"/>
+<line x1="1200" y1="306" x2="1218" y2="338"/>
+</g>
+<text x="1200" y="368" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Pracownik</text>
+<text x="1200" y="393" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">drukujący</text>
+<text x="1200" y="418" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">etykiety</text>
+<g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="1200" cy="687" r="14" fill="#fff"/>
+<line x1="1200" y1="701" x2="1200" y2="741"/>
+<line x1="1176" y1="713" x2="1224" y2="713"/>
+<line x1="1200" y1="741" x2="1182" y2="773"/>
+<line x1="1200" y1="741" x2="1218" y2="773"/>
+</g>
+<text x="1200" y="803" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Administrator</text>
+<text x="1200" y="828" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">systemu</text>
+<rect x="1120" y="440" width="160" height="104" rx="6" fill="#FFF4D6" stroke="#B8860B" stroke-width="3"/>
+<text x="1200" y="470" font-size="19" fill="#555" text-anchor="middle">«system»</text>
+<text x="1200" y="498" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">Drukarka</text>
+<text x="1200" y="523" font-size="21" font-weight="bold" fill="#111" text-anchor="middle">etykiet</text>
+<line x1="121" y1="308" x2="303.4" y2="234.8" stroke="#222" stroke-width="2.2"/>
+<line x1="121" y1="308" x2="217.2" y2="311.9" stroke="#222" stroke-width="2.2"/>
+<line x1="121" y1="308" x2="317.4" y2="402.9" stroke="#222" stroke-width="2.2"/>
+<line x1="121" y1="628" x2="217.2" y2="631.9" stroke="#222" stroke-width="2.2"/>
+<line x1="121" y1="928" x2="217.2" y2="931.9" stroke="#222" stroke-width="2.2"/>
+<line x1="1174" y1="278" x2="1026.4" y2="238.2" stroke="#222" stroke-width="2.2"/>
+<line x1="1174" y1="278" x2="1006.5" y2="337.1" stroke="#222" stroke-width="2.2"/>
+<line x1="1120" y1="492" x2="983.6" y2="427.0" stroke="#222" stroke-width="2.2"/>
+<line x1="1174" y1="713" x2="1040.6" y2="683.9" stroke="#222" stroke-width="2.2"/>
+<line x1="1174" y1="713" x2="1018.5" y2="759.8" stroke="#222" stroke-width="2.2"/>
+<ellipse cx="415" cy="190" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="184" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-01</tspan> Wczytać plik</text>
+<text x="415" y="212" font-size="23" text-anchor="middle" fill="#111">Excel ze stanem</text>
+<ellipse cx="415" cy="320" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="314" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-02</tspan> Skorygować</text>
+<text x="415" y="342" font-size="23" text-anchor="middle" fill="#111">zeskanowane ilości</text>
+<ellipse cx="415" cy="450" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="444" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-06</tspan> Wygenerować raport</text>
+<text x="415" y="472" font-size="23" text-anchor="middle" fill="#111">inwentaryzacyjny (Excel/PDF)</text>
+<ellipse cx="415" cy="640" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="634" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-05</tspan> Złożyć podpisy</text>
+<text x="415" y="662" font-size="23" text-anchor="middle" fill="#111">pod raportem</text>
+<ellipse cx="415" cy="790" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="784" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-03</tspan> Połączyć urządzenie</text>
+<text x="415" y="812" font-size="23" text-anchor="middle" fill="#111">z sesją</text>
+<ellipse cx="415" cy="940" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="415" y="934" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-04</tspan> Zeskanować</text>
+<text x="415" y="962" font-size="23" text-anchor="middle" fill="#111">kod QR towaru</text>
+<ellipse cx="885" cy="200" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="885" y="194" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-07</tspan> Wygenerować</text>
+<text x="885" y="222" font-size="23" text-anchor="middle" fill="#111">etykietę produktu</text>
+<ellipse cx="885" cy="380" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="885" y="374" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-08</tspan> Wydrukować etykiety</text>
+<text x="885" y="402" font-size="23" text-anchor="middle" fill="#111">55×25 mm</text>
+<ellipse cx="885" cy="650" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="885" y="644" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-09</tspan> Zaktualizować</text>
+<text x="885" y="672" font-size="23" text-anchor="middle" fill="#111">bazę produktów</text>
+<ellipse cx="885" cy="800" rx="200" ry="54" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2.6"/>
+<text x="885" y="794" font-size="23" text-anchor="middle" fill="#111"><tspan font-weight="bold" fill="#1F4E79">UC-10</tspan> Przeglądać statystyki</text>
+<text x="885" y="822" font-size="23" text-anchor="middle" fill="#111">odwiedzin</text>
+<line x1="415.0" y1="886.0" x2="415.0" y2="844.0" stroke="#333" stroke-width="2.2" stroke-dasharray="9 6" marker-end="url(#open)"/>
+<rect x="425.0" y="851.0" width="116" height="28" fill="#FAFCFF"/>
+<text x="431.0" y="872.0" font-size="21" font-style="italic" fill="#111">«include»</text>
+<line x1="415.0" y1="694.0" x2="415.0" y2="736.0" stroke="#333" stroke-width="2.2" stroke-dasharray="9 6" marker-end="url(#open)"/>
+<rect x="425.0" y="701.0" width="116" height="28" fill="#FAFCFF"/>
+<text x="431.0" y="722.0" font-size="21" font-style="italic" fill="#111">«include»</text>
+<line x1="415.0" y1="586.0" x2="415.0" y2="504.0" stroke="#333" stroke-width="2.2" stroke-dasharray="9 6" marker-end="url(#open)"/>
+<rect x="425.0" y="531.0" width="104" height="28" fill="#FAFCFF"/>
+<text x="431.0" y="552.0" font-size="21" font-style="italic" fill="#111">«extend»</text>
+<line x1="885.0" y1="326.0" x2="885.0" y2="254.0" stroke="#333" stroke-width="2.2" stroke-dasharray="9 6" marker-end="url(#open)"/>
+<rect x="895.0" y="276.0" width="116" height="28" fill="#FAFCFF"/>
+<text x="901.0" y="297.0" font-size="21" font-style="italic" fill="#111">«include»</text>
+</svg>
