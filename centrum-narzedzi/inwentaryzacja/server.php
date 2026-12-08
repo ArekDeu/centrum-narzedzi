@@ -6,6 +6,12 @@ $scanDir = __DIR__ . '/scans/';
 if (!is_dir($scanDir)) {
     mkdir($scanDir, 0775, true);
 }
+// Dane sesji (skany, podpisy) nie mogą być pobierane przez przeglądarkę (NF-S3).
+// Jeśli katalog powstał bez pliku .htaccess, odtwarzamy go.
+$scanHtaccess = $scanDir . '.htaccess';
+if (!file_exists($scanHtaccess)) {
+    @file_put_contents($scanHtaccess, "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n");
+}
 
 $action = $_REQUEST['action'] ?? null;
 $session = $_REQUEST['session'] ?? null;
