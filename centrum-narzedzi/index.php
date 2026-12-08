@@ -1,24 +1,14 @@
 <?php
+// Rejestracja odwiedzin strony głównej (zapis z blokadą, wspólny z log_click.php).
+require __DIR__ . '/stats_log.php';
 
-if (strpos($_SERVER['REQUEST_URI'], 'log_click.php') === false) {
-
-    $log_file = 'stats.json';
-
-    $visit_data = [
-        'type'       => 'visit',
-        'page'       => 'Strona Główna',
-        'timestamp'  => date('Y-m-d H:i:s'),
-        'ip_address' => $_SERVER['REMOTE_ADDR'],
-        'user_agent' => $_SERVER['HTTP_USER_AGENT']
-    ];
-
-    $logs = file_exists($log_file) ? json_decode(file_get_contents($log_file), true) : [];
-    if (!is_array($logs)) { $logs = []; }
-
-    array_unshift($logs, $visit_data);
-
-    file_put_contents($log_file, json_encode($logs, JSON_PRETTY_PRINT), LOCK_EX);
-}
+log_stat([
+    'type'       => 'visit',
+    'page'       => 'Strona Główna',
+    'timestamp'  => date('Y-m-d H:i:s'),
+    'ip_address' => $_SERVER['REMOTE_ADDR'] ?? '',
+    'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? ''
+]);
 
 ?>
 <!DOCTYPE html>

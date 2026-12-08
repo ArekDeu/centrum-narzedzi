@@ -6,6 +6,12 @@ $scanDir = __DIR__ . '/scans/';
 if (!is_dir($scanDir)) {
     mkdir($scanDir, 0775, true);
 }
+// Dane sesji (skany, podpisy) nie mogą być pobierane przez przeglądarkę (NF-S3).
+// Jeśli katalog powstał bez pliku .htaccess, odtwarzamy go.
+$scanHtaccess = $scanDir . '.htaccess';
+if (!file_exists($scanHtaccess)) {
+    @file_put_contents($scanHtaccess, "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n");
+}
 
 $action = $_REQUEST['action'] ?? null;
 $session = $_REQUEST['session'] ?? null;
@@ -35,21 +41,39 @@ switch ($action) {
         break;
 
     case 'save_scan':
-        $code = $_POST['code'] ?? null;
-        if ($code && file_exists($sessionConnectionFile)) {
-            file_put_contents($sessionScanFile, trim($code) . PHP_EOL, FILE_APPEND | LOCK_EX);
+        $code = trim($_POST['code'] ?? '');
+        if ($code === '') {
+            echo json_encode(['status' => 'error', 'message' => 'Brak kodu do zapisania.']);
+        } elseif (!file_exists($sessionConnectionFile)) {
+            echo json_encode(['status' => 'error', 'message' => 'Sesja o podanym kodzie nie istnieje lub wygasła.']);
+        } else {
+            // Kod jest jedną linią pliku - usuwamy znaki nowej linii, żeby jeden skan nie rozpadł się na kilka.
+            $code = str_replace(["\r", "\n"], ' ', $code);
+            file_put_contents($sessionScanFile, $code . PHP_EOL, FILE_APPEND | LOCK_EX);
             echo json_encode(['status' => 'ok']);
         }
         break;
 
     case 'get_scans':
-        if (file_exists($sessionScanFile)) {
-            $scans = file_get_contents($sessionScanFile);
-            file_put_contents($sessionScanFile, '', LOCK_EX); 
-            echo json_encode(array_filter(explode(PHP_EOL, $scans)));
-        } else {
+        if (!file_exists($sessionScanFile)) {
             echo json_encode([]);
+            break;
         }
+        // Odczyt i wyczyszczenie pliku pod jedną blokadą: skan zapisany w międzyczasie
+        // (save_scan też używa LOCK_EX) nie może zniknąć między odczytem a zerowaniem.
+        $handle = fopen($sessionScanFile, 'c+');
+        if (!$handle) {
+            echo json_encode([]);
+            break;
+        }
+        flock($handle, LOCK_EX);
+        $scans = stream_get_contents($handle);
+        ftruncate($handle, 0);
+        fflush($handle);
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        // strlen zamiast domyślnego filtra, żeby kod "0" nie został odrzucony jako pusty.
+        echo json_encode(array_values(array_filter(explode(PHP_EOL, $scans), 'strlen')));
         break;
         
     case 'save_signatures':

@@ -1,0 +1,31 @@
+# Centrum Narzędzi - konfiguracja Apache (wymaga AllowOverride All).
+# Jeśli serwer to nginx, odpowiednie reguły są opisane w docs/README.md.
+
+# Brak listowania katalogów
+Options -Indexes
+
+# Wymuszenie HTTPS: kamera telefonu działa tylko przez HTTPS, a skany i podpisy
+# nie powinny iść jawnym tekstem (NF-S1). Lokalne testy (localhost) są pominięte.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Plik statystyk (adresy IP, przeglądarki) nie może być pobierany przez przeglądarkę (NF-S3, NF-S6).
+<FilesMatch "^stats\.json(\..*)?$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
