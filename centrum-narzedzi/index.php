@@ -65,19 +65,19 @@ if (strpos($_SERVER['REQUEST_URI'], 'log_click.php') === false) {
                 <p>Otwórz na tablecie, aby połączyć się z sesją i złożyć podpisy pod raportem inwentaryzacyjnym.</p>
                 <span class="button">Uruchom</span>
             </a>
-            <a href="https://ispot.helptech.pl/serwis" class="tool-card">
+            <div class="tool-card" style="opacity: 0.5; cursor: default;" title="Ta aplikacja nie jest częścią lokalnej wersji">
                 <div class="icon">🛠️</div>
                 <h2>Generator Etykiet Serwisowych</h2>
                 <p>Narzędzie do tworzenia i drukowania etykiet serwisowych z kodami QR.</p>
-                <span class="button">Uruchom</span>
-            </a>
+                <span class="button" style="background: #999;">Niedostępne lokalnie</span>
+            </div>
          
         </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const toolCards = document.querySelectorAll('.tool-card');
+            const toolCards = document.querySelectorAll('a.tool-card');
 
             toolCards.forEach(card => {
                 card.addEventListener('click', function(event) {
