@@ -31,25 +31,25 @@ log_stat([
         </header>
 
         <div class="tools-grid">
-            <a href="https://ispot.helptech.pl/generator/" class="tool-card">
+            <a href="generator/" class="tool-card">
                 <div class="icon">🏷️</div>
                 <h2>Generator Etykiet</h2>
                 <p>Narzędzie do tworzenia i drukowania etykiet produktowych z kodami QR.</p>
                 <span class="button">Uruchom</span>
             </a>
-            <a href="https://ispot.helptech.pl/inwentaryzacja/" class="tool-card">
+            <a href="inwentaryzacja/" class="tool-card">
                 <div class="icon">💻</div>
                 <h2>Panel Inwentaryzacji</h2>
                 <p>Główny panel do wgrywania plików Excel i podglądu wyników inwentaryzacji w czasie rzeczywistym.</p>
                 <span class="button">Uruchom</span>
             </a>
-            <a href="https://ispot.helptech.pl/inwentaryzacja/scanner.html" class="tool-card">
+            <a href="inwentaryzacja/scanner.html" class="tool-card">
                 <div class="icon">📱</div>
                 <h2>Skaner (Telefon)</h2>
                 <p>Użyj kamery w telefonie, aby skanować kody i przesyłać je do panelu inwentaryzacji.</p>
                 <span class="button">Uruchom</span>
             </a>
-            <a href="https://ispot.helptech.pl/inwentaryzacja/signer.html" class="tool-card">
+            <a href="inwentaryzacja/signer.html" class="tool-card">
                 <div class="icon">✍️</div>
                 <h2>Panel Podpisu (Tablet)</h2>
                 <p>Otwórz na tablecie, aby połączyć się z sesją i złożyć podpisy pod raportem inwentaryzacyjnym.</p>
