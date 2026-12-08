@@ -55,7 +55,7 @@ log_stat([
                 <p>Otwórz na tablecie, aby połączyć się z sesją i złożyć podpisy pod raportem inwentaryzacyjnym.</p>
                 <span class="button">Uruchom</span>
             </a>
-            <a href="https://ispot.helptech.pl/serwis" class="tool-card">
+            <a href="serwis/" class="tool-card">
                 <div class="icon">🛠️</div>
                 <h2>Generator Etykiet Serwisowych</h2>
                 <p>Narzędzie do tworzenia i drukowania etykiet serwisowych z kodami QR.</p>

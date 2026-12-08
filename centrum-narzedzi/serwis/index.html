@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Etykiet Serwisowych</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        header h1 { text-align: center; color: #333; margin-top: 0; }
+        .home-button {
+            position: absolute; top: 20px; left: 20px; width: 40px; height: 40px;
+            background: white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .home-button svg { width: 22px; height: 22px; fill: #333; }
+        form.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        form.fields label { display: flex; flex-direction: column; font-size: 13px; color: #555; gap: 4px; }
+        form.fields label.wide { grid-column: 1 / -1; }
+        form.fields input {
+            padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px;
+        }
+        .button-group { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .button-group button {
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;
+        }
+        #add-button { background-color: #28a745; color: white; }
+        #print-button { background-color: #007bff; color: white; }
+        #clear-button { background-color: #dc3545; color: white; }
+        #error { color: #dc3545; min-height: 1.2em; margin: 0 0 10px; font-size: 14px; }
+
+        #labels-container {
+            border-top: 1px solid #eee; padding-top: 20px;
+            display: flex; flex-wrap: wrap; gap: 10px;
+        }
+        .label {
+            width: 55mm; height: 25mm; border: 1px dashed #999;
+            font-family: Arial, sans-serif; overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="/" class="home-button" title="Strona główna">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" /></svg>
+    </a>
+
+    <div class="main-container">
+        <header>
+            <h1>🛠️ Generator Etykiet Serwisowych</h1>
+        </header>
+
+        <form class="fields" id="service-form" autocomplete="off">
+            <label>Numer zlecenia *
+                <input type="text" id="order-input" maxlength="30" placeholder="np. SRV/2026/0142" required>
+            </label>
+            <label>Data przyjęcia
+                <input type="date" id="date-input">
+            </label>
+            <label>Urządzenie *
+                <input type="text" id="device-input" maxlength="40" placeholder="np. iPhone 15 128GB" required>
+            </label>
+            <label>Numer seryjny / IMEI
+                <input type="text" id="serial-input" maxlength="30" placeholder="opcjonalnie">
+            </label>
+            <label class="wide">Uwagi (krótko)
+                <input type="text" id="note-input" maxlength="40" placeholder="np. wymiana ekranu">
+            </label>
+        </form>
+        <p id="error"></p>
+        <div class="button-group">
+            <button id="add-button" type="button">Dodaj etykietę</button>
+            <button id="print-button" type="button">Drukuj</button>
+            <button id="clear-button" type="button">Wyczyść</button>
+        </div>
+        <div id="labels-container"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderInput = document.getElementById('order-input');
+            const dateInput = document.getElementById('date-input');
+            const deviceInput = document.getElementById('device-input');
+            const serialInput = document.getElementById('serial-input');
+            const noteInput = document.getElementById('note-input');
+            const errorP = document.getElementById('error');
+            const labelsContainer = document.getElementById('labels-container');
+            const form = document.getElementById('service-form');
+
+            const todayISO = () => {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            };
+            const formatDate = (iso) => iso ? iso.split('-').reverse().join('.') : '';
+            dateInput.value = todayISO();
+            orderInput.focus();
+
+            const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+            const addLabel = () => {
+                const order = orderInput.value.trim();
+                const device = deviceInput.value.trim();
+                errorP.textContent = '';
+                if (!order || !device) {
+                    errorP.textContent = 'Podaj numer zlecenia i nazwę urządzenia.';
+                    (order ? deviceInput : orderInput).focus();
+                    return;
+                }
+                const serial = serialInput.value.trim();
+                const note = noteInput.value.trim();
+                const date = formatDate(dateInput.value);
+
+                // Kod QR zawiera numer zlecenia (po jego zeskanowaniu można znaleźć sprzęt w serwisie).
+                const tempQr = document.createElement('div');
+                new QRCode(tempQr, { text: order, width: 80, height: 80, correctLevel: QRCode.CorrectLevel.H });
+                const canvas = tempQr.querySelector('canvas');
+                const qrSrc = canvas ? canvas.toDataURL('image/png') : '';
+
+                const labelDiv = document.createElement('div');
+                labelDiv.className = 'label';
+                Object.assign(labelDiv.dataset, { order, device, serial, note, date, qrSrc });
+
+                const mainDiv = document.createElement('div');
+                mainDiv.style.cssText = 'padding: 2mm; box-sizing: border-box; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: center;';
+
+                const textContainer = document.createElement('div');
+                textContainer.style.maxWidth = '30mm';
+                const lines = [
+                    [order, 'font-weight: bold; font-size: 9pt; word-break: break-all;'],
+                    [device, 'font-size: 8pt; margin: 2px 0;'],
+                    [serial ? `SN: ${serial}` : '', 'font-size: 6.5pt; word-break: break-all;'],
+                    [[date, note].filter(Boolean).join(' · '), 'font-size: 6.5pt;']
+                ];
+                lines.forEach(([text, css]) => {
+                    if (!text) return;
+                    const div = document.createElement('div');
+                    div.style.cssText = css;
+                    div.textContent = text;
+                    textContainer.appendChild(div);
+                });
+
+                const qrImg = document.createElement('img');
+                qrImg.src = qrSrc;
+                qrImg.style.cssText = 'width: 21mm; height: 21mm;';
+
+                mainDiv.appendChild(textContainer);
+                mainDiv.appendChild(qrImg);
+                labelDiv.appendChild(mainDiv);
+                labelsContainer.appendChild(labelDiv);
+
+                orderInput.value = '';
+                serialInput.value = '';
+                noteInput.value = '';
+                orderInput.focus();
+            };
+
+            document.getElementById('add-button').addEventListener('click', addLabel);
+            form.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); addLabel(); }
+            });
+
+            document.getElementById('clear-button').addEventListener('click', () => {
+                labelsContainer.innerHTML = '';
+                errorP.textContent = '';
+                orderInput.focus();
+            });
+
+            document.getElementById('print-button').addEventListener('click', () => {
+                const labels = labelsContainer.querySelectorAll('.label');
+                if (labels.length === 0) {
+                    alert('Dodaj przynajmniej jedną etykietę, aby drukować.');
+                    return;
+                }
+                let printHTML = '';
+                labels.forEach(label => {
+                    const d = label.dataset;
+                    const extra = [d.date, d.note].filter(Boolean).join(' · ');
+                    printHTML += `
+                        <div class="label">
+                            <div class="info">
+                                <p class="order">${esc(d.order)}</p>
+                                <p class="device">${esc(d.device)}</p>
+                                ${d.serial ? `<p class="small">SN: ${esc(d.serial)}</p>` : ''}
+                                ${extra ? `<p class="small">${esc(extra)}</p>` : ''}
+                            </div>
+                            <div class="qr"><img src="${d.qrSrc}" /></div>
+                        </div>`;
+                });
+
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+                const printDoc = iframe.contentWindow.document;
+                printDoc.open();
+                printDoc.write(`
+                    <html>
+                        <head>
+                            <title>Wydruk Etykiet Serwisowych</title>
+                            <style>
+                                body { margin: 0; font-family: Arial, sans-serif; }
+                                @page { size: 55mm 25mm; margin: 0; }
+                                .label {
+                                    width: 55mm; height: 25mm; box-sizing: border-box; padding: 2mm;
+                                    display: flex; justify-content: space-between; align-items: center;
+                                    overflow: hidden; page-break-after: always;
+                                }
+                                .info { flex-grow: 1; padding-right: 2mm; max-width: 30mm; }
+                                .qr { flex-shrink: 0; width: 21mm; height: 21mm; }
+                                .qr img { width: 100%; height: 100%; }
+                                p { margin: 0; padding: 0; color: #000; white-space: normal; word-break: break-all; }
+                                .order { font-size: 9pt; font-weight: bold; margin-bottom: 1mm; }
+                                .device { font-size: 8pt; margin-bottom: 1mm; line-height: 1.1; word-break: normal; }
+                                .small { font-size: 6.5pt; line-height: 1.1; }
+                            </style>
+                        </head>
+                        <body>${printHTML}</body>
+                    </html>`);
+                printDoc.close();
+
+                setTimeout(() => {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                    document.body.removeChild(iframe);
+                }, 300);
+            });
+        });
+    </script>
+</body>
+
+</html>
