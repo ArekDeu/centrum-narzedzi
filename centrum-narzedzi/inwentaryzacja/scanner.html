@@ -133,7 +133,12 @@
                 
                 const response = await fetch(serverUrl, { method: 'POST', body: formData });
                 if (!response.ok) throw new Error(`Błąd: ${response.status}`);
-               
+
+                // Serwer odpowiada 200 także wtedy, gdy sesja nie istnieje - trzeba sprawdzić treść odpowiedzi.
+                const result = await response.json();
+                if (result.status !== 'ok') {
+                    throw new Error(result.message || result.error || 'Sesja o podanym kodzie nie istnieje.');
+                }
 
                 currentSessionCode = code;
                 statusDiv.textContent = '✅ Gotowy do skanowania';
@@ -184,8 +189,23 @@
                 formData.append('session', currentSessionCode);
                 formData.append('code', decodedText);
                 
-                fetch(serverUrl, { method: 'POST', body: formData }).catch(e => console.error(e));
-                
+                fetch(serverUrl, { method: 'POST', body: formData })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.status !== 'ok') {
+                            // Skan nie trafił do panelu (np. sesja wygasła) - użytkownik musi o tym wiedzieć.
+                            statusDiv.textContent = `⚠️ Skan nie został zapisany: ${result.message || result.error || 'błąd serwera'}`;
+                            statusDiv.className = 'status-bar status-error';
+                        } else {
+                            statusDiv.className = 'status-bar status-ok';
+                        }
+                    })
+                    .catch(e => {
+                        console.error(e);
+                        statusDiv.textContent = '⚠️ Skan nie został wysłany: brak połączenia z serwerem';
+                        statusDiv.className = 'status-bar status-error';
+                    });
+
             } catch (error) {
                 console.error("Błąd wysyłania:", error);
             }

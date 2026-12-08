@@ -143,17 +143,36 @@
             dataToRender.forEach(item => {
                 const row = document.createElement('tr');
                 let diffClass = item.roznica < 0 ? 'diff-negative' : (item.roznica > 0 ? 'diff-positive' : '');
-                row.innerHTML = `
-                    <td>${item.model}</td>
-                    <td>${item.stan}</td>
-                    <td>
-                        <div class="quantity-controls">
-                            <button class="btn-danger quantity-change" data-model="${item.model}" data-change="-1">-</button>
-                            <span class="quantity-value">${item.zeskanowano}</span>
-                            <button class="btn-success quantity-change" data-model="${item.model}" data-change="1">+</button>
-                        </div>
-                    </td>
-                    <td class="${diffClass}">${item.roznica > 0 ? '+' : ''}${item.roznica}</td>`;
+                // Dane (model z Excela, ze skanu, wpisany ręcznie) trafiają do DOM wyłącznie
+                // jako tekst / dataset, nigdy jako HTML (ochrona przed XSS, wymaganie NF-S5).
+                const modelCell = document.createElement('td');
+                modelCell.textContent = item.model;
+
+                const stanCell = document.createElement('td');
+                stanCell.textContent = item.stan;
+
+                const makeButton = (cls, change, label) => {
+                    const btn = document.createElement('button');
+                    btn.className = `${cls} quantity-change`;
+                    btn.dataset.model = item.model;
+                    btn.dataset.change = String(change);
+                    btn.textContent = label;
+                    return btn;
+                };
+                const quantityValue = document.createElement('span');
+                quantityValue.className = 'quantity-value';
+                quantityValue.textContent = item.zeskanowano;
+                const quantityControls = document.createElement('div');
+                quantityControls.className = 'quantity-controls';
+                quantityControls.append(makeButton('btn-danger', -1, '-'), quantityValue, makeButton('btn-success', 1, '+'));
+                const scannedCell = document.createElement('td');
+                scannedCell.appendChild(quantityControls);
+
+                const diffCell = document.createElement('td');
+                if (diffClass) diffCell.className = diffClass;
+                diffCell.textContent = `${item.roznica > 0 ? '+' : ''}${item.roznica}`;
+
+                row.append(modelCell, stanCell, scannedCell, diffCell);
                 resultsTableBody.appendChild(row);
             });
         }

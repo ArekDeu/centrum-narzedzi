@@ -158,8 +158,14 @@
                 formData.append('signature1', sig1Data);
                 formData.append('signature2', sig2Data);
 
-                await fetch(serverUrl, { method: 'POST', body: formData });
-                
+                const response = await fetch(serverUrl, { method: 'POST', body: formData });
+                const result = await response.json();
+                if (!response.ok || result.status !== 'signatures_saved') {
+                    // Serwer odrzucił podpisy (np. sesja wygasła) - zostają na ekranie, można spróbować ponownie.
+                    alert(result.error || result.message || 'Błąd wysyłania podpisów.');
+                    return;
+                }
+
                 statusDiv.textContent = '👍 Podpisy wysłane! PDF generuje się na komputerze.';
                 signerUi.style.display = 'none';
                 setTimeout(() => {
