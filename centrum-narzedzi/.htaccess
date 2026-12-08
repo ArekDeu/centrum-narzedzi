@@ -1,5 +1,5 @@
 # Centrum Narzędzi - konfiguracja Apache (wymaga AllowOverride All).
-# Jeśli serwer to nginx, odpowiednie reguły są opisane w docs/README.md.
+# Lokalnie (START.bat) te same blokady robi start/router.php.
 
 # Brak listowania katalogów
 Options -Indexes

@@ -8,9 +8,9 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="stylesheet" href="/../css/index_inwentaryzacja.css">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="../vendor/xlsx.full.min.js"></script>
+    <script src="../vendor/jspdf.umd.min.js"></script>
+    <script src="../vendor/jspdf.plugin.autotable.min.js"></script>
     <script src="fonts/liberation-sans-subset.js"></script>
 
 </head>
@@ -219,12 +219,15 @@
                     scanStatusDiv.className = 'status-success';
                     renderTable();
                 } catch (err) {
+                    // Najpierw odświeżenie tabeli, potem komunikat - inaczej renderTable() nadpisuje błąd.
+                    excelData = []; renderTable();
                     scanStatusDiv.textContent = `❌ Błąd: ${err.message}`;
                     scanStatusDiv.className = 'status-error';
-                    excelData = []; renderTable();
                 }
             };
             reader.readAsArrayBuffer(file);
+            // Pozwala wskazać ten sam plik jeszcze raz (np. po jego poprawieniu).
+            event.target.value = '';
         });
 
         manualInput.addEventListener('keydown', (event) => {
@@ -431,11 +434,7 @@ function generatePDF(sig1Data, sig2Data) {
     </script>
 
     <footer class="footer-screen">
-        Copyright &copy; 2025
-        <a href="https://helptech.pl/" target="_blank" rel="noopener noreferrer">
-            HelpTech
-            <img src="helptech-green-logo-with-black.png" alt="Logo HelpTech"/>
-        </a>
+        Copyright &copy; 2025 HelpTech
     </footer>
 
 </body>

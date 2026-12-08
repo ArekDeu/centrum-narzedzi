@@ -1,0 +1,6 @@
+# Dane powstające podczas działania aplikacji - nie trafiają do repozytorium
+centrum-narzedzi/stats.json
+centrum-narzedzi/inwentaryzacja/scans/*
+!centrum-narzedzi/inwentaryzacja/scans/.htaccess
+# Lokalny certyfikat i klucz prywatny
+start/.cert/

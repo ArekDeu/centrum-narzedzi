@@ -48,11 +48,7 @@
     </div>
     
     <footer class="footer-screen">
-        Copyright &copy; 2025
-        <a href="https://helptech.pl/" target="_blank" rel="noopener noreferrer">
-            HelpTech
-            <img src="helptech-green-logo-with-black.png" alt="Logo HelpTech"/>
-        </a>
+        Copyright &copy; 2025 HelpTech
     </footer>
 
     <script>
@@ -76,8 +72,16 @@
 
             function resizeCanvas() {
                 const rect = canvas.getBoundingClientRect();
-                canvas.width = rect.width;
-                canvas.height = rect.height;
+                const width = Math.round(rect.width), height = Math.round(rect.height);
+                // Ukryte pole ma rozmiar 0, a telefon wysyła "resize" np. przy chowaniu paska adresu.
+                // Nie zmieniamy wtedy rozmiaru, a przy faktycznej zmianie przenosimy narysowany podpis.
+                if (!width || !height || (width === canvas.width && height === canvas.height)) return;
+                const copy = document.createElement('canvas');
+                copy.width = canvas.width; copy.height = canvas.height;
+                copy.getContext('2d').drawImage(canvas, 0, 0);
+                canvas.width = width;
+                canvas.height = height;
+                if (copy.width && copy.height) ctx.drawImage(copy, 0, 0, width, height);
                 ctx.strokeStyle = "#000000"; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
             }
             resizeCanvas();
@@ -131,11 +135,15 @@
                     if (!pad1) pad1 = setupCanvas(canvas1);
                     if (!pad2) pad2 = setupCanvas(canvas2);
                 } else {
+                    statusDiv.textContent = 'Błąd połączenia';
+                    statusDiv.className = 'status-bar status-error';
                     alert(result.message || 'Wystąpił nieznany błąd.');
-                    codeInput.select(); 
+                    codeInput.select();
                 }
             } catch (error) {
                 console.error("Błąd walidacji sesji:", error);
+                statusDiv.textContent = 'Błąd połączenia';
+                statusDiv.className = 'status-bar status-error';
                 alert('Błąd sieci lub problem z serwerem. Spróbuj ponownie.');
             }
         });

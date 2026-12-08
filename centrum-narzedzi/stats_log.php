@@ -7,7 +7,7 @@ const STATS_FILE = __DIR__ . '/stats.json';
 
 function log_stat(array $entry): void
 {
-    $handle = fopen(STATS_FILE, 'c+');
+    $handle = @fopen(STATS_FILE, 'c+'); // @ - bez ostrzeżenia PHP na stronie, gdy pliku nie da się zapisać
     if (!$handle) {
         return; // brak możliwości zapisu nie może blokować działania strony (NF-R6)
     }

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generator Etykiet Produktowych</title>
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="../vendor/qrcode.min.js"></script>
     
     <style>
         body {
@@ -26,6 +26,12 @@
         header h1 {
             text-align: center; color: #333; margin-top: 0;
         }
+        .home-button {
+            position: absolute; top: 20px; left: 20px; width: 40px; height: 40px;
+            background: white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .home-button svg { width: 22px; height: 22px; fill: #333; }
         .input-group {
             display: flex; gap: 10px; margin-bottom: 20px;
         }
@@ -57,6 +63,10 @@
 </head>
 
 <body>
+    <a href="/" class="home-button" title="Strona główna">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" /></svg>
+    </a>
+
     <div class="main-container">
         <header>
             <h1>🏷️ Generator Etykiet</h1>
@@ -87,8 +97,10 @@
                 })
                 .then(csvText => {
                     const cleanText = csvText.trim().replace(/^\uFEFF/, '');
+                    // Excel zapisuje pole z cudzysłowem jako "13"" (M3)" - zdejmujemy to cytowanie.
+                    const unquote = (field) => field.trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"');
                     database = cleanText.split(/\r?\n/).map(row => row.split(';')).filter(row => row.length >= 4 && row[0]?.trim()).map(row => ({
-                        upc: row[0].trim(), appleCode: row[1].trim(), productName: row[2].trim(), params: row[3].trim()
+                        upc: unquote(row[0]), appleCode: unquote(row[1]), productName: unquote(row[2]), params: unquote(row[3])
                     }));
                     if (database.length === 0) alert('Nie udało się wczytać produktów. Sprawdź plik "dane.csv".');
                     upcInput.focus();

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dane do pokazu</title>
+    <script src="../vendor/qrcode.min.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #fff; color: #222; max-width: 900px; margin: 0 auto; padding: 20px; }
+        .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 40px; margin-top: 25px; }
+        .product { border: 1px solid #ddd; border-radius: 10px; padding: 20px; text-align: center; }
+        .qr { display: flex; justify-content: center; margin-bottom: 12px; }
+        code { font-size: 15px; background: #f0f2f5; padding: 2px 6px; border-radius: 4px; user-select: all; }
+        p { margin: 6px 0; }
+    </style>
+</head>
+
+<body>
+    <p><a href="/">← Strona główna</a></p>
+    <h1>Dane do pokazu</h1>
+    <p>Pliki ze stanem magazynowym do wgrania w panelu inwentaryzacji:</p>
+    <ul>
+        <li><a href="stan_demo_1.xlsx" download>stan_demo_1.xlsx</a> – produkty 1–4 (nagłówki pod tytułem raportu)</li>
+        <li><a href="stan_demo_2.xlsx" download>stan_demo_2.xlsx</a> – produkty 5–6</li>
+    </ul>
+    <p>Kody QR zawierają to samo co etykiety z generatora, więc można je skanować prosto z ekranu.
+       Numer <b>UPC</b> wpisuje się w generatorze etykiet.</p>
+    <div class="products" id="products"></div>
+
+    <script>
+        const products = [
+            { code: 'MXEA3ET/A', upc: '195949641954', name: 'Apple Watch SE 40 mm', stock: 2 },
+            { code: 'MG6J4HX/A', upc: '195950643459', name: 'Apple iPhone 17 256GB Black', stock: 3 },
+            { code: 'MD7G4HC/A', upc: '195950104752', name: 'Apple iPad (A16) 128GB Blue', stock: 1 },
+            { code: 'MMFK3ZE/A', upc: '194253142584', name: 'Apple Mac mini (M2)', stock: 1 },
+            { code: 'MNXD3FD/A', upc: '194253264538', name: 'Apple iPad Pro 11" (M2)', stock: 2 },
+            { code: 'MXCV3ZE/A', upc: '195949637292', name: 'Apple MacBook Air 13" (M3)', stock: 1 }
+        ];
+        products.forEach((product, index) => {
+            const box = document.createElement('div');
+            box.className = 'product';
+            const qr = document.createElement('div');
+            qr.className = 'qr';
+            new QRCode(qr, { text: product.code, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+
+            const line = (label, value) => {
+                const p = document.createElement('p');
+                p.append(label);
+                const codeEl = document.createElement('code');
+                codeEl.textContent = value;
+                p.append(codeEl);
+                return p;
+            };
+            const title = document.createElement('p');
+            const strong = document.createElement('b');
+            strong.textContent = `${index + 1}. ${product.name}`;
+            title.append(strong);
+            const stock = document.createElement('p');
+            stock.textContent = `Stan w pliku: ${product.stock}`;
+
+            box.append(qr, title, line('Kod: ', product.code), line('UPC: ', product.upc), stock);
+            document.getElementById('products').append(box);
+        });
+    </script>
+</body>
+
+</html>
